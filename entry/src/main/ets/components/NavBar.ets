@@ -1,0 +1,29 @@
+import { PADDING } from '../constants/size'
+import rvp from '../responsive/responsive'
+
+@Component
+export default struct NavBar {
+  @Prop title: string
+  back = () => {
+    // router.back() ////需要导入import router from '@ohos.router'  since API18 之后被弃用，建议使用下一行
+    this.getUIContext().getRouter().back()
+  }
+
+  build() {
+    Stack() {
+      Text(this.title)
+        .fontSize(rvp(16))
+        .width('100%')
+        .textAlign(TextAlign.Center)
+        .fontWeight(500)
+      Image($r('app.media.back'))
+        .width(rvp(24))
+        .height(rvp(24))
+        .onClick(this.back)
+    }.width('100%')
+    .height(rvp(44))
+    .padding({ left: rvp(PADDING), right: rvp(PADDING) })
+    .alignContent(Alignment.Start)
+
+  }
+}
